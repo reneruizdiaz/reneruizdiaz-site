@@ -49,6 +49,9 @@ PT = {
  "Una de las empresas B2B líderes de Paraguay: facturación electrónica y transmisión de documentos entre empresas.": "Uma das empresas B2B líderes do Paraguai: faturamento eletrônico e transmissão de documentos entre empresas.",
  "Vicepresidente, ": "Vice-Presidente, ",
  "Vicepresidente, Citibank, Paraguay y Uruguay": "Vice-Presidente, Citibank, Paraguai e Uruguai",
+ "Prensa y programas recientes": "Imprensa e programas recentes",
+ "Finanzas": "Finanças",
+ "Cine": "Cinema",
  "a": "a"
 }
 MISSING = []
@@ -123,6 +126,45 @@ quick = ' &middot; '.join([
 proj_html = "\n".join(f"<li>{n}. {d}</li>" for n, d in current)
 chan_html = "\n".join(f"<li>{n}: {v}</li>" for n, v in channels)
 
+MONTHS = {7: ("jul", "Jul", "jul"), 10: ("oct", "Oct", "out"), 11: ("nov", "Nov", "nov"), 12: ("dic", "Dec", "dez")}
+
+
+def when(day, month):
+    m = MONTHS[month]
+    return "".join([
+        f'<span class="es">{day} {m[0]} 2026</span>',
+        f'<span class="en">{m[1]} {day}, 2026</span>',
+        f'<span class="pt">{day} {m[2]} 2026</span>',
+    ])
+
+
+def entry(href, title, source, day, month):
+    return f'<li>{a(href, title)} ({source}, {when(day, month)})</li>'
+
+
+press_fin = [
+    entry("https://www.youtube.com/watch?v=pcyucf6U-WI", "Apagones en Paraguay: Félix Sosa explica la reposición del servicio y las tarifas de la ANDE", "Inteligencia Financiera", 17, 12),
+    entry("https://www.youtube.com/watch?v=KnAjgmEhVNo", "Las cuentas de Asunción: impuestos, deuda municipal y obras pendientes, con Soledad Núñez", "Inteligencia Financiera", 4, 12),
+    entry("https://www.youtube.com/watch?v=LNOBhmO2-Js", "¿Dónde está el riesgo de tu dinero?, con Pablo Cheng Lu y José Maciel", "Inteligencia Financiera", 20, 11),
+    entry("https://infonegocios.com.py/y-ademas/rene-ruiz-diaz-si-el-proceso-local-se-ordena-y-el-contexto-internacional-acompana-las-condiciones-pueden-mejorar-durante-el-2027", "René Ruiz Díaz: “Si el proceso local se ordena y el contexto internacional acompaña, las condiciones pueden mejorar durante el 2027”", "InfoNegocios", 11, 11),
+    entry("https://marketdata.com.py/laboratorio/analisis/moodys-mantiene-perspectiva-estable-pero-la-gobernanza-sigue-bajo-la-lupa-156874/", "Moody’s mantiene perspectiva estable, pero la gobernanza sigue bajo la lupa", "MarketData", 11, 11),
+    entry("https://www.youtube.com/watch?v=80OgD3a1uts", "Paraguay volverá a la prosperidad | René Ruiz Díaz, presidente de Avalon Casa de Bolsa", "La Gran Cabina", 7, 11),
+    entry("https://www.youtube.com/watch?v=V_ur5wRX7mI", "Inteligencia Financiera #100, con Dionisio Borda y Teresa Gaona de Bobadilla", "Ñanduti", 4, 11),
+    entry("press/5dias-2026-07-10-financiamiento-ruta-py01.pdf", "Financiamiento de Ruta PY01 inicia para el mercado de capitales paraguayo", "5Días", 10, 7),
+    entry("press/5dias-2026-07-10-mipymes-bolsa-de-valores.pdf", "MiPymes buscan abrirse camino en la Bolsa de Valores para diversificar su financiamiento", "5Días", 10, 7),
+]
+press_film = [
+    entry("https://www.lanacion.com.py/espectaculo/2026/11/01/rene-ruiz-diaz-asume-la-presidencia-de-la-academia-de-cine-del-paraguay/", "René Ruiz Díaz asume la presidencia de la Academia de Cine del Paraguay", "La Nación", 1, 11),
+    entry("https://www.ultimahora.com/el-miedo-se-hace-cine-en-la-pantalla-de-paraguay", "El miedo se hace cine en la pantalla de Paraguay", "Última Hora", 25, 10),
+    entry("https://infonegocios.com.py/amp/default/cine-paraguayo-musica-y-recorridos-historicos-que-hacer-este-fin-de-semana-en-asuncion", "Cine paraguayo, música y recorridos históricos: qué hacer este fin de semana en Asunción", "InfoNegocios", 23, 10),
+]
+press_html = (
+    "<h2>" + t("Prensa y programas recientes", "Recent press and programs") + "</h2>\n"
+    "<h3>" + t("Finanzas", "Finance") + "</h3>\n<ul>\n" + "\n".join(press_fin) + "\n</ul>\n"
+    "<h3>" + t("Cine", "Film") + "</h3>\n<ul>\n" + "\n".join(press_film) + "\n</ul>"
+)
+
+
 HTML = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -156,6 +198,7 @@ a:hover{{text-decoration-thickness:2px}}
 a:focus-visible,button:focus-visible{{outline:2px solid var(--link);outline-offset:3px}}
 img.portrait{{float:right;width:150px;height:auto;margin:6px 0 12px 24px;border-radius:2px}}
 @media (max-width:480px){{img.portrait{{width:110px;margin-left:16px}}}}
+h3{{font-weight:600;font-size:17px;color:var(--mute);margin:24px 0 8px}}
 .quick{{clear:both;font-size:17px}}
 .small{{color:var(--mute);font-size:15px;margin-top:56px}}
 </style>
@@ -179,6 +222,7 @@ img.portrait{{float:right;width:150px;height:auto;margin:6px 0 12px 24px;border-
 <h2>{t("Asesoría y medios", "Advisory and media")}</h2>
 <p>{advice}</p>
 <p>{recog}</p>
+{press_html}
 <h2>{t("Contacto y canales", "Contact and channels")}</h2>
 <ul>
 {chan_html}
