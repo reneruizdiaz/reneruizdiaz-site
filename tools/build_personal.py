@@ -87,6 +87,11 @@ def t(es, en):
     return pt
 
 
+def tx(es, en, pt):
+    """Explicit text per language (used for edited copy)."""
+    return {"es": es, "en": en, "pt": pt}[L]
+
+
 def a(href, text):
     return f'<a href="{href}" target="_blank" rel="noopener">{text}</a>'
 
@@ -151,24 +156,25 @@ def render(lang):
     meta = {k: html.escape(v, quote=True) for k, v in META[lang].items()}
 
     current = [
-        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Casa de Bolsa S.A. (Avalon CBSA)"), t("Mercado de capitales.", "Capital markets.")),
-        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Administradora de Fondos Patrimoniales de Inversión S.A. (Avalon AFPISA)"), t("Administración de fondos.", "Fund management.")),
+        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Casa de Bolsa S.A. (Avalon CBSA)"), tx("", "Brokerage firm.", "Corretora de valores.")),
+        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Administradora de Fondos Patrimoniales de Inversión S.A. (Avalon AFPISA)"), tx("", "Fund manager.", "Gestora de fundos.")),
         (t("Productor y conductor, ", "Producer and host, ") + a(LINKS["yt"], "Inteligencia Financiera"), t("Programa de economía y finanzas, miércoles 21:00 en Ñanduti TV, y canal de YouTube.", "Economy and finance program, Wednesdays 9 pm on Ñanduti TV, and YouTube channel.")),
-        (t("Vicepresidente, ", "Vice Chairman, ") + a(LINKS["bvpasa"], "Bolsa de Valores y Productos de Asunción S.A. (BVPASA)"), t("Bolsa de valores de Paraguay.", "Paraguay's stock exchange.")),
+        (t("Vicepresidente, ", "Vice Chairman, ") + a(LINKS["bvpasa"], "Bolsa de Valores y Productos de Asunción S.A. (BVPASA)"), tx("", "Paraguay's stock exchange.", "Bolsa de valores do Paraguai.")),
         (t("Fundador y Presidente, ", "Founder and Chairman, ") + a(LINKS["uf"], "Urban Films (Urban Achievers S.A.)"), t("Producción de cine de género paraguayo para el mundo.", "Paraguayan genre film production for the world.")),
-        (t("Presidente, Academia de Cine del Paraguay", "President, Academia de Cine del Paraguay") + " (" + a(LINKS["ac_ig"], "Instagram") + ", " + a(LINKS["ac_lt"], "Linktree") + ")", t("Academia de Artes y Ciencias Cinematográficas del Paraguay.", "Paraguayan Academy of Cinematographic Arts and Sciences.")),
-        (t("Mentor, ", "Mentor, ") + a(LINKS["gm_web"], "Global MBA") + " (" + a(LINKS["gm_ig"], "Instagram") + "), Universidad Americana (Paraguay)", t("Programa de posgrado.", "Graduate program.")),
+        (t("Presidente, Academia de Cine del Paraguay", "President, Academia de Cine del Paraguay") + " (" + a(LINKS["ac_ig"], "Instagram") + ", " + a(LINKS["ac_lt"], "Linktree") + ")", ""),
+        (t("Mentor, ", "Mentor, ") + a(LINKS["gm_web"], "Global MBA") + " (" + a(LINKS["gm_ig"], "Instagram") + "), Universidad Americana (Paraguay)", ""),
     ]
 
     past = [
         (t("Cofundador y primer Presidente, ", "Co-founder and first Chairman, ") + a(LINKS["cavapy"], "Caja de Valores del Paraguay S.A. (CAVAPY)") + ", 2021 " + t("a", "to") + " 2025",
-         t("Depositaria de valores de Paraguay.", "Paraguay's securities depository.")),
+         tx("Depositaria central de valores.", "Paraguay's securities depository.", "Depositária central de valores.")),
         (t("Director Ejecutivo, ", "Executive Director, ") + a(LINKS["itacua"], "Itacua") + ", 2019 " + t("a", "to") + " 2026", ""),
         ("CEO, " + a(LINKS["sepsa"], "Sistemas Electrónicos del Paraguay S.A. (SEPSA)") + ", 2015 " + t("a", "to") + " 2019",
-         t("Una de las empresas B2B líderes de Paraguay: facturación electrónica y transmisión de documentos entre empresas.",
-           "One of Paraguay's leading B2B companies: electronic invoicing and document exchange between companies.")),
+         tx("Líder B2B en facturación electrónica e intercambio de documentos.",
+            "A leading Paraguayan B2B company in electronic invoicing and document exchange.",
+            "Líder B2B no Paraguai em faturamento eletrônico e troca de documentos.")),
         (t("Vicepresidente, Citibank, Paraguay y Uruguay", "Vice President, Citibank, Paraguay and Uruguay") + ", 1991 " + t("a", "to") + " 2013",
-         t("Más de dos décadas en banca corporativa y de patrimonios.", "More than two decades in corporate and wealth banking.")),
+         tx("Banca corporativa y de patrimonios.", "Corporate and wealth banking.", "Banco corporativo e de patrimônios.")),
     ]
     past_html = "\n".join(f"<li>{n}.{(' ' + d) if d else ''}</li>" for n, d in past)
 
@@ -181,32 +187,36 @@ def render(lang):
         (a(LINKS["yt"], "YouTube"), "@Inteligencia.Financierapy"),
     ]
 
-    subtitle = t("Mercado de capitales, real estate y cine, desde Asunción",
-                 "Capital markets, real estate and film, from Asunción")
-    lead = t(
-        "Más de tres décadas en el mercado paraguayo. Asesoro y me asocio con inversores en mercado de capitales y real estate, con acceso directo a quienes lo mueven.",
-        "More than three decades in the Paraguayan market. I advise and partner with investors in capital markets and real estate, with direct access to the people who move it.")
+    subtitle = tx("Mercado de capitales, real estate y cine en Paraguay",
+                  "Capital markets, real estate and film in Paraguay",
+                  "Mercado de capitais, imobiliário e cinema no Paraguai")
+    lead = tx(
+        "Más de tres décadas en finanzas y negocios del sector privado, desde 1991. Asesoro y me asocio con inversores en mercado de capitales y real estate, con acceso directo a quienes mueven el mercado paraguayo.",
+        "More than three decades in private sector finance and business, since 1991. I advise and partner with investors in capital markets and real estate, with direct access to the people who move the Paraguayan market.",
+        "Mais de três décadas em finanças e negócios do setor privado, desde 1991. Assessoro e faço parcerias com investidores em mercado de capitais e imobiliário, com acesso direto a quem move o mercado paraguaio.")
     invest_h = t("Invertir en Paraguay", "Investing in Paraguay")
-    invest = t(
-        "Paraguay atrae cada vez más a inversores de Brasil, Argentina y otros países de la región. Desde el mercado de capitales y el sector inmobiliario, asesoro y me asocio con quienes evalúan entrar al país, con una mirada local y acceso directo al mercado.",
-        "Paraguay is drawing growing interest from investors in Brazil, Argentina and across the region. From capital markets and real estate, I advise and partner with those considering entering the country, with a local view and direct access to the market.")
-    bio = t(
-        "Más de tres décadas en finanzas y negocios del sector privado, desde 1991. Durante más de dos décadas fui Vicepresidente de Citibank en Paraguay y Uruguay. "
-        "Casi siete años desarrollando proyectos inmobiliarios: loteamientos, barrios cerrados y edificios. "
-        "Hoy presido dos empresas del mercado de capitales, participo en la bolsa de valores del país, produzco y conduzco un programa de economía, "
-        "fundé una productora de cine y presido la Academia de Cine del Paraguay.",
-        "More than three decades in private sector finance and business, since 1991. For more than two decades I was a Vice President at Citibank in Paraguay and Uruguay. "
-        "Almost seven years developing real estate projects: land developments, gated communities and buildings. "
-        "Today I chair two capital markets companies, serve on the country's stock exchange, produce and host an economy program, "
-        "founded a film production company and preside over the Paraguayan Film Academy.")
-    bio2 = t(
-        "Licenciatura en la Universidad Americana (Paraguay) y MBA en la Fundação Getulio Vargas (Brasil). Trabajo en español, inglés y portugués. Vivo en Asunción, Paraguay.",
-        "Bachelor's degree from Universidad Americana (Paraguay) and MBA from Fundação Getulio Vargas (Brazil). I work in Spanish, English and Portuguese. Based in Asunción, Paraguay.")
-    advice = t(
-        "Asesoro a personas y familias de alto patrimonio. Con frecuencia estoy disponible para conversaciones privadas y análisis de mercado, "
-        "y participo regularmente en medios locales y regionales.",
-        "I advise high net worth individuals and families. I am frequently available for private conversations and market analysis, "
-        "and I take part regularly in local and regional media.")
+    invest = tx(
+        "Paraguay atrae cada vez más a inversores de Brasil, Argentina y otros países de la región. A quienes evalúan entrar al país les ofrezco una lectura local de las oportunidades en mercado de capitales y real estate, y las conexiones para concretarlas.",
+        "Paraguay is drawing growing interest from investors in Brazil, Argentina and across the region. For those considering the country, I offer a local reading of opportunities in capital markets and real estate, and the connections to act on them.",
+        "O Paraguai atrai cada vez mais investidores do Brasil, da Argentina e de outros países da região. A quem avalia entrar no país, ofereço uma leitura local das oportunidades em mercado de capitais e imobiliário, e as conexões para concretizá-las.")
+    bio = tx(
+        "Fui Vicepresidente de Citibank en Paraguay y Uruguay y hoy presido dos empresas del mercado de capitales. "
+        "Desde hace casi siete años también desarrollo proyectos inmobiliarios: loteamientos, barrios cerrados y edificios. "
+        "Fuera de las finanzas, fundé una productora de cine y estoy al frente de la Academia de Cine del Paraguay.",
+        "I was a Vice President at Citibank in Paraguay and Uruguay, and today I chair two capital markets companies. "
+        "For almost seven years I have also developed real estate projects: land subdivisions, gated communities and buildings. "
+        "Beyond finance, I founded a film production company and lead the Academia de Cine del Paraguay.",
+        "Fui Vice-Presidente do Citibank no Paraguai e no Uruguai e hoje presido duas empresas do mercado de capitais. "
+        "Há quase sete anos também desenvolvo projetos imobiliários: loteamentos, condomínios fechados e edifícios. "
+        "Fora das finanças, fundei uma produtora de cinema e estou à frente da Academia de Cine del Paraguay.")
+    bio2 = tx(
+        "Licenciatura en la Universidad Americana (Paraguay) y MBA en la Fundação Getulio Vargas (Brasil). Trabajo en español, inglés y portugués. Vivo en Asunción.",
+        "Bachelor's degree from Universidad Americana (Paraguay) and MBA from Fundação Getulio Vargas (Brazil). I work in Spanish, English and Portuguese. Based in Asunción.",
+        "Graduação na Universidad Americana (Paraguai) e MBA na Fundação Getulio Vargas (Brasil). Trabalho em espanhol, inglês e português. Moro em Assunção.")
+    advice = tx(
+        "Mantengo conversaciones privadas y preparo análisis de mercado para personas y familias de alto patrimonio, y comento la economía con regularidad en medios locales y regionales.",
+        "I hold private conversations and prepare market analysis for high net worth individuals and families, and comment regularly on the economy in local and regional media.",
+        "Mantenho conversas privadas e preparo análises de mercado para pessoas e famílias de alto patrimônio, e comento a economia regularmente na mídia local e regional.")
     recog = t(
         "Incluido en el ranking anual Top CEOs de 5Días en 2023, 2024, 2025 y 2026.",
         "Included in the annual Top CEOs ranking by 5Días in 2023, 2024, 2025 and 2026.")
@@ -216,7 +226,7 @@ def render(lang):
         quick_items.append(f'<a href="mailto:{MAIL}">Email</a>')
     quick_items += [f'<a href="{LINKS["ig"]}">Instagram</a>', f'<a href="{LINKS["li"]}">LinkedIn</a>', f'<a href="{LINKS["yt"]}">YouTube</a>']
     quick = ' &middot; '.join(quick_items)
-    proj_html = "\n".join(f"<li>{n}. {d}</li>" for n, d in current)
+    proj_html = "\n".join(f"<li>{n}.{(' ' + d) if d else ''}</li>" for n, d in current)
     chan_html = "\n".join(f"<li>{n}: {v}</li>" for n, v in channels)
 
     press_fin = [
@@ -327,7 +337,6 @@ h3{{font-weight:600;font-size:17px;color:var(--mute);margin:24px 0 8px}}
 <ul>
 {chan_html}
 </ul>
-<p class="small">{t("Asunción, Paraguay.", "Asunción, Paraguay.")}</p>
 </main>
 </body>
 </html>
