@@ -1,7 +1,13 @@
+import html
+import json
+import os
 from urllib.parse import quote
 
+BASE = "https://reneruizdiaz.com"
 WA = "595984316091"
-MAIL = "rene.ruizdiaz@gmail.com"
+# Contact email is read from the environment so it is not stored in this script.
+# Build with:  SITE_MAIL=address python3 build_personal.py
+MAIL = os.environ.get("SITE_MAIL", "").strip()
 LINKS = dict(
     ig="https://instagram.com/rene.ruizdiaz",
     li="https://www.linkedin.com/in/reneruizdiaz",
@@ -19,6 +25,12 @@ LINKS = dict(
     gm_web="https://beacons.ai/globalmba.py",
 )
 
+# One page per language. Spanish lives at the site root, the others in a folder.
+PAGES = {
+    "es": dict(path="/", out="../index.html", locale="es_PY"),
+    "en": dict(path="/en/", out="../en/index.html", locale="en_US"),
+    "pt": dict(path="/pt/", out="../pt/index.html", locale="pt_BR"),
+}
 
 PT = {
  "Academia de Artes y Ciencias Cinematográficas del Paraguay.": "Academia de Artes e Ciências Cinematográficas do Paraguai.",
@@ -52,129 +64,215 @@ PT = {
  "Prensa y programas recientes": "Imprensa e programas recentes",
  "Finanzas": "Finanças",
  "Cine": "Cinema",
- "a": "a"
+ "a": "a",
+ "Mercado de capitales, real estate y cine, desde Asunción": "Mercado de capitais, mercado imobiliário e cinema, desde Assunção",
+ "Más de tres décadas en el mercado paraguayo. Asesoro y me asocio con inversores en mercado de capitales y real estate, con acceso directo a quienes lo mueven.": "Mais de três décadas no mercado paraguaio. Assessoro e faço parcerias com investidores em mercado de capitais e imobiliário, com acesso direto a quem o move.",
+ "Invertir en Paraguay": "Investir no Paraguai",
+ "Paraguay atrae cada vez más a inversores de Brasil, Argentina y otros países de la región. Desde el mercado de capitales y el sector inmobiliario, asesoro y me asocio con quienes evalúan entrar al país, con una mirada local y acceso directo al mercado.": "O Paraguai atrai cada vez mais investidores do Brasil, da Argentina e de outros países da região. A partir do mercado de capitais e do setor imobiliário, assessoro e faço parcerias com quem avalia entrar no país, com visão local e acesso direto ao mercado.",
 }
 MISSING = []
+L = "es"
 
 
 def t(es, en):
+    """Return the text for the language being built."""
+    if L == "es":
+        return es
+    if L == "en":
+        return en
     pt = PT.get(es)
     if pt is None:
         MISSING.append(es)
         pt = es
-    return f'<span class="es">{es}</span><span class="en">{en}</span><span class="pt">{pt}</span>'
+    return pt
 
 
 def a(href, text):
     return f'<a href="{href}" target="_blank" rel="noopener">{text}</a>'
 
 
-current = [
-    (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Casa de Bolsa S.A. (Avalon CBSA)"), t("Mercado de capitales.", "Capital markets.")),
-    (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Administradora de Fondos Patrimoniales de Inversión S.A. (Avalon AFPISA)"), t("Administración de fondos.", "Fund management.")),
-    (t("Productor y conductor, ", "Producer and host, ") + a(LINKS["yt"], "Inteligencia Financiera"), t("Programa de economía y finanzas, miércoles 21:00 en Ñanduti TV, y canal de YouTube.", "Economy and finance program, Wednesdays 9 pm on Ñanduti TV, and YouTube channel.")),
-    (t("Vicepresidente, ", "Vice Chairman, ") + a(LINKS["bvpasa"], "Bolsa de Valores y Productos de Asunción S.A. (BVPASA)"), t("Bolsa de valores de Paraguay.", "Paraguay's stock exchange.")),
-    (t("Fundador y Presidente, ", "Founder and Chairman, ") + a(LINKS["uf"], "Urban Films (Urban Achievers S.A.)"), t("Producción de cine de género paraguayo para el mundo.", "Paraguayan genre film production for the world.")),
-    (t("Presidente, Academia de Cine del Paraguay", "President, Academia de Cine del Paraguay") + " (" + a(LINKS["ac_ig"], "Instagram") + ", " + a(LINKS["ac_lt"], "Linktree") + ")", t("Academia de Artes y Ciencias Cinematográficas del Paraguay.", "Paraguayan Academy of Cinematographic Arts and Sciences.")),
-    (t("Mentor, ", "Mentor, ") + a(LINKS["gm_web"], "Global MBA") + " (" + a(LINKS["gm_ig"], "Instagram") + "), Universidad Americana (Paraguay)", t("Programa de posgrado.", "Graduate program.")),
-]
-
-past = [
-    (t("Cofundador y primer Presidente, ", "Co-founder and first Chairman, ") + a(LINKS["cavapy"], "Caja de Valores del Paraguay S.A. (CAVAPY)") + ", 2021 " + t("a", "to") + " 2025",
-     t("Depositaria de valores de Paraguay.", "Paraguay's securities depository.")),
-    (t("Director Ejecutivo, ", "Executive Director, ") + a(LINKS["itacua"], "Itacua") + ", 2019 " + t("a", "to") + " 2026", ""),
-    ("CEO, " + a(LINKS["sepsa"], "Sistemas Electrónicos del Paraguay S.A. (SEPSA)") + ", 2015 " + t("a", "to") + " 2019",
-     t("Una de las empresas B2B líderes de Paraguay: facturación electrónica y transmisión de documentos entre empresas.",
-       "One of Paraguay's leading B2B companies: electronic invoicing and document exchange between companies.")),
-    (t("Vicepresidente, Citibank, Paraguay y Uruguay", "Vice President, Citibank, Paraguay and Uruguay") + ", 1991 " + t("a", "to") + " 2013",
-     t("Más de dos décadas en banca corporativa y de patrimonios.", "More than two decades in corporate and wealth banking.")),
-]
-past_html = "\n".join(f"<li>{n}.{(' '+d) if d else ''}</li>" for n, d in past)
-
-channels = [
-    (a(LINKS["wa"], "WhatsApp"), "+595 984 316091"),
-    (a("mailto:" + MAIL, "Email"), MAIL),
-    (a(LINKS["ig"], "Instagram"), "@rene.ruizdiaz"),
-    (a(LINKS["li"], "LinkedIn"), "reneruizdiaz"),
-    (a(LINKS["yt"], "YouTube"), "@Inteligencia.Financierapy"),
-]
-
-bio = t(
-    "Más de tres décadas en finanzas y negocios del sector privado, desde 1991. Durante más de dos décadas fui Vicepresidente de Citibank en Paraguay y Uruguay. "
-    "Casi siete años desarrollando proyectos inmobiliarios: loteamientos, barrios cerrados y edificios. "
-    "Hoy presido dos empresas del mercado de capitales, participo en la bolsa de valores del país, produzco y conduzco un programa de economía, "
-    "fundé una productora de cine y presido la Academia de Cine del Paraguay.",
-    "More than three decades in private sector finance and business, since 1991. For more than two decades I was a Vice President at Citibank in Paraguay and Uruguay. "
-    "Almost seven years developing real estate projects: land developments, gated communities and buildings. "
-    "Today I chair two capital markets companies, serve on the country's stock exchange, produce and host an economy program, "
-    "founded a film production company and preside over the Paraguayan Film Academy.")
-bio2 = t(
-    "Licenciatura en la Universidad Americana (Paraguay) y MBA en la Fundação Getulio Vargas (Brasil). Trabajo en español, inglés y portugués. Vivo en Asunción, Paraguay.",
-    "Bachelor's degree from Universidad Americana (Paraguay) and MBA from Fundação Getulio Vargas (Brazil). I work in Spanish, English and Portuguese. Based in Asunción, Paraguay.")
-advice = t(
-    "Asesoro a personas y familias de alto patrimonio. Con frecuencia estoy disponible para conversaciones privadas y análisis de mercado, "
-    "y participo regularmente en medios locales y regionales.",
-    "I advise high net worth individuals and families. I am frequently available for private conversations and market analysis, "
-    "and I take part regularly in local and regional media.")
-recog = t(
-    "Incluido en el ranking anual Top CEOs de 5Días en 2023, 2024, 2025 y 2026.",
-    "Included in the annual Top CEOs ranking by 5Días in 2023, 2024, 2025 and 2026.")
-
-quick = ' &middot; '.join([
-    f'<a href="{LINKS["wa"]}">WhatsApp</a>', f'<a href="mailto:{MAIL}">Email</a>',
-    f'<a href="{LINKS["ig"]}">Instagram</a>', f'<a href="{LINKS["li"]}">LinkedIn</a>', f'<a href="{LINKS["yt"]}">YouTube</a>'])
-proj_html = "\n".join(f"<li>{n}. {d}</li>" for n, d in current)
-chan_html = "\n".join(f"<li>{n}: {v}</li>" for n, v in channels)
-
 MONTHS = {7: ("jul", "Jul", "jul"), 10: ("oct", "Oct", "out"), 11: ("nov", "Nov", "nov"), 12: ("dic", "Dec", "dez")}
 
 
 def when(day, month):
     m = MONTHS[month]
-    return "".join([
-        f'<span class="es">{day} {m[0]} 2026</span>',
-        f'<span class="en">{m[1]} {day}, 2026</span>',
-        f'<span class="pt">{day} {m[2]} 2026</span>',
-    ])
+    if L == "es":
+        return f"{day} {m[0]} 2026"
+    if L == "en":
+        return f"{m[1]} {day}, 2026"
+    return f"{day} {m[2]} 2026"
 
 
 def entry(href, title, source, day, month):
     return f'<li>{a(href, title)} ({source}, {when(day, month)})</li>'
 
 
-press_fin = [
-    entry("https://www.youtube.com/watch?v=pcyucf6U-WI", "Apagones en Paraguay: Félix Sosa explica la reposición del servicio y las tarifas de la ANDE", "Inteligencia Financiera", 17, 12),
-    entry("https://www.youtube.com/watch?v=KnAjgmEhVNo", "Las cuentas de Asunción: impuestos, deuda municipal y obras pendientes, con Soledad Núñez", "Inteligencia Financiera", 4, 12),
-    entry("https://www.youtube.com/watch?v=LNOBhmO2-Js", "¿Dónde está el riesgo de tu dinero?, con Pablo Cheng Lu y José Maciel", "Inteligencia Financiera", 20, 11),
-    entry("https://infonegocios.com.py/y-ademas/rene-ruiz-diaz-si-el-proceso-local-se-ordena-y-el-contexto-internacional-acompana-las-condiciones-pueden-mejorar-durante-el-2027", "René Ruiz Díaz: “Si el proceso local se ordena y el contexto internacional acompaña, las condiciones pueden mejorar durante el 2027”", "InfoNegocios", 11, 11),
-    entry("https://marketdata.com.py/laboratorio/analisis/moodys-mantiene-perspectiva-estable-pero-la-gobernanza-sigue-bajo-la-lupa-156874/", "Moody’s mantiene perspectiva estable, pero la gobernanza sigue bajo la lupa", "MarketData", 11, 11),
-    entry("https://www.youtube.com/watch?v=80OgD3a1uts", "Paraguay volverá a la prosperidad | René Ruiz Díaz, presidente de Avalon Casa de Bolsa", "La Gran Cabina", 7, 11),
-    entry("https://www.youtube.com/watch?v=V_ur5wRX7mI", "Inteligencia Financiera #100, con Dionisio Borda y Teresa Gaona de Bobadilla", "Ñanduti", 4, 11),
-    entry("press/5dias-2026-07-10-financiamiento-ruta-py01.pdf", "Financiamiento de Ruta PY01 inicia para el mercado de capitales paraguayo", "5Días", 10, 7),
-    entry("press/5dias-2026-07-10-mipymes-bolsa-de-valores.pdf", "MiPymes buscan abrirse camino en la Bolsa de Valores para diversificar su financiamiento", "5Días", 10, 7),
-]
-press_film = [
-    entry("https://www.lanacion.com.py/espectaculo/2026/11/01/rene-ruiz-diaz-asume-la-presidencia-de-la-academia-de-cine-del-paraguay/", "René Ruiz Díaz asume la presidencia de la Academia de Cine del Paraguay", "La Nación", 1, 11),
-    entry("https://www.ultimahora.com/el-miedo-se-hace-cine-en-la-pantalla-de-paraguay", "El miedo se hace cine en la pantalla de Paraguay", "Última Hora", 25, 10),
-    entry("https://infonegocios.com.py/amp/default/cine-paraguayo-musica-y-recorridos-historicos-que-hacer-este-fin-de-semana-en-asuncion", "Cine paraguayo, música y recorridos históricos: qué hacer este fin de semana en Asunción", "InfoNegocios", 23, 10),
-]
-press_html = (
-    "<h2>" + t("Prensa y programas recientes", "Recent press and programs") + "</h2>\n"
-    "<h3>" + t("Finanzas", "Finance") + "</h3>\n<ul>\n" + "\n".join(press_fin) + "\n</ul>\n"
-    "<h3>" + t("Cine", "Film") + "</h3>\n<ul>\n" + "\n".join(press_film) + "\n</ul>"
-)
+# Search snippets (title <= ~60 characters, description <= ~155)
+META = {
+    "es": dict(
+        title="René Ruiz Díaz | Mercado de capitales y real estate, Paraguay",
+        desc="Presidente de Avalon Casa de Bolsa S.A. y vicepresidente de la BVPASA. Asesoro y me asocio con inversores en mercado de capitales y real estate.",
+    ),
+    "pt": dict(
+        title="René Ruiz Díaz | Mercado de capitais e imobiliário, Paraguai",
+        desc="Presidente da Avalon Casa de Bolsa S.A. e vice-presidente da Bolsa do Paraguai. Assessoro e faço parcerias com investidores em capitais e imóveis.",
+    ),
+    "en": dict(
+        title="René Ruiz Díaz | Capital Markets & Real Estate, Paraguay",
+        desc="Chairman, Avalon Casa de Bolsa S.A. Vice Chairman, Paraguay Stock Exchange. I advise and partner with investors in capital markets and real estate.",
+    ),
+}
 
 
-HTML = f'''<!DOCTYPE html>
-<html lang="es">
+def person_jsonld():
+    return {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "René Ruiz Díaz",
+        "url": BASE + "/",
+        "image": BASE + "/rene.jpg",
+        "jobTitle": "Chairman, Avalon Casa de Bolsa S.A.",
+        "worksFor": {"@type": "Organization", "name": "Avalon Casa de Bolsa S.A.", "url": LINKS["avalon"]},
+        "address": {"@type": "PostalAddress", "addressLocality": "Asunción", "addressCountry": "PY"},
+        "alumniOf": [
+            {"@type": "CollegeOrUniversity", "name": "Universidad Americana"},
+            {"@type": "CollegeOrUniversity", "name": "Fundação Getulio Vargas"},
+        ],
+        "knowsLanguage": ["es", "en", "pt"],
+        "knowsAbout": ["Capital markets", "Real estate", "Investing in Paraguay", "Mercado de capitales", "Mercado de capitais"],
+        "sameAs": [LINKS["li"], LINKS["ig"], LINKS["yt"]],
+    }
+
+
+def render(lang):
+    global L
+    L = lang
+    cfg = PAGES[lang]
+    meta = {k: html.escape(v, quote=True) for k, v in META[lang].items()}
+
+    current = [
+        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Casa de Bolsa S.A. (Avalon CBSA)"), t("Mercado de capitales.", "Capital markets.")),
+        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Administradora de Fondos Patrimoniales de Inversión S.A. (Avalon AFPISA)"), t("Administración de fondos.", "Fund management.")),
+        (t("Productor y conductor, ", "Producer and host, ") + a(LINKS["yt"], "Inteligencia Financiera"), t("Programa de economía y finanzas, miércoles 21:00 en Ñanduti TV, y canal de YouTube.", "Economy and finance program, Wednesdays 9 pm on Ñanduti TV, and YouTube channel.")),
+        (t("Vicepresidente, ", "Vice Chairman, ") + a(LINKS["bvpasa"], "Bolsa de Valores y Productos de Asunción S.A. (BVPASA)"), t("Bolsa de valores de Paraguay.", "Paraguay's stock exchange.")),
+        (t("Fundador y Presidente, ", "Founder and Chairman, ") + a(LINKS["uf"], "Urban Films (Urban Achievers S.A.)"), t("Producción de cine de género paraguayo para el mundo.", "Paraguayan genre film production for the world.")),
+        (t("Presidente, Academia de Cine del Paraguay", "President, Academia de Cine del Paraguay") + " (" + a(LINKS["ac_ig"], "Instagram") + ", " + a(LINKS["ac_lt"], "Linktree") + ")", t("Academia de Artes y Ciencias Cinematográficas del Paraguay.", "Paraguayan Academy of Cinematographic Arts and Sciences.")),
+        (t("Mentor, ", "Mentor, ") + a(LINKS["gm_web"], "Global MBA") + " (" + a(LINKS["gm_ig"], "Instagram") + "), Universidad Americana (Paraguay)", t("Programa de posgrado.", "Graduate program.")),
+    ]
+
+    past = [
+        (t("Cofundador y primer Presidente, ", "Co-founder and first Chairman, ") + a(LINKS["cavapy"], "Caja de Valores del Paraguay S.A. (CAVAPY)") + ", 2021 " + t("a", "to") + " 2025",
+         t("Depositaria de valores de Paraguay.", "Paraguay's securities depository.")),
+        (t("Director Ejecutivo, ", "Executive Director, ") + a(LINKS["itacua"], "Itacua") + ", 2019 " + t("a", "to") + " 2026", ""),
+        ("CEO, " + a(LINKS["sepsa"], "Sistemas Electrónicos del Paraguay S.A. (SEPSA)") + ", 2015 " + t("a", "to") + " 2019",
+         t("Una de las empresas B2B líderes de Paraguay: facturación electrónica y transmisión de documentos entre empresas.",
+           "One of Paraguay's leading B2B companies: electronic invoicing and document exchange between companies.")),
+        (t("Vicepresidente, Citibank, Paraguay y Uruguay", "Vice President, Citibank, Paraguay and Uruguay") + ", 1991 " + t("a", "to") + " 2013",
+         t("Más de dos décadas en banca corporativa y de patrimonios.", "More than two decades in corporate and wealth banking.")),
+    ]
+    past_html = "\n".join(f"<li>{n}.{(' ' + d) if d else ''}</li>" for n, d in past)
+
+    channels = [(a(LINKS["wa"], "WhatsApp"), "+595 984 316091")]
+    if MAIL:
+        channels.append((a("mailto:" + MAIL, "Email"), MAIL))
+    channels += [
+        (a(LINKS["ig"], "Instagram"), "@rene.ruizdiaz"),
+        (a(LINKS["li"], "LinkedIn"), "reneruizdiaz"),
+        (a(LINKS["yt"], "YouTube"), "@Inteligencia.Financierapy"),
+    ]
+
+    subtitle = t("Mercado de capitales, real estate y cine, desde Asunción",
+                 "Capital markets, real estate and film, from Asunción")
+    lead = t(
+        "Más de tres décadas en el mercado paraguayo. Asesoro y me asocio con inversores en mercado de capitales y real estate, con acceso directo a quienes lo mueven.",
+        "More than three decades in the Paraguayan market. I advise and partner with investors in capital markets and real estate, with direct access to the people who move it.")
+    invest_h = t("Invertir en Paraguay", "Investing in Paraguay")
+    invest = t(
+        "Paraguay atrae cada vez más a inversores de Brasil, Argentina y otros países de la región. Desde el mercado de capitales y el sector inmobiliario, asesoro y me asocio con quienes evalúan entrar al país, con una mirada local y acceso directo al mercado.",
+        "Paraguay is drawing growing interest from investors in Brazil, Argentina and across the region. From capital markets and real estate, I advise and partner with those considering entering the country, with a local view and direct access to the market.")
+    bio = t(
+        "Más de tres décadas en finanzas y negocios del sector privado, desde 1991. Durante más de dos décadas fui Vicepresidente de Citibank en Paraguay y Uruguay. "
+        "Casi siete años desarrollando proyectos inmobiliarios: loteamientos, barrios cerrados y edificios. "
+        "Hoy presido dos empresas del mercado de capitales, participo en la bolsa de valores del país, produzco y conduzco un programa de economía, "
+        "fundé una productora de cine y presido la Academia de Cine del Paraguay.",
+        "More than three decades in private sector finance and business, since 1991. For more than two decades I was a Vice President at Citibank in Paraguay and Uruguay. "
+        "Almost seven years developing real estate projects: land developments, gated communities and buildings. "
+        "Today I chair two capital markets companies, serve on the country's stock exchange, produce and host an economy program, "
+        "founded a film production company and preside over the Paraguayan Film Academy.")
+    bio2 = t(
+        "Licenciatura en la Universidad Americana (Paraguay) y MBA en la Fundação Getulio Vargas (Brasil). Trabajo en español, inglés y portugués. Vivo en Asunción, Paraguay.",
+        "Bachelor's degree from Universidad Americana (Paraguay) and MBA from Fundação Getulio Vargas (Brazil). I work in Spanish, English and Portuguese. Based in Asunción, Paraguay.")
+    advice = t(
+        "Asesoro a personas y familias de alto patrimonio. Con frecuencia estoy disponible para conversaciones privadas y análisis de mercado, "
+        "y participo regularmente en medios locales y regionales.",
+        "I advise high net worth individuals and families. I am frequently available for private conversations and market analysis, "
+        "and I take part regularly in local and regional media.")
+    recog = t(
+        "Incluido en el ranking anual Top CEOs de 5Días en 2023, 2024, 2025 y 2026.",
+        "Included in the annual Top CEOs ranking by 5Días in 2023, 2024, 2025 and 2026.")
+
+    quick_items = [f'<a href="{LINKS["wa"]}">WhatsApp</a>']
+    if MAIL:
+        quick_items.append(f'<a href="mailto:{MAIL}">Email</a>')
+    quick_items += [f'<a href="{LINKS["ig"]}">Instagram</a>', f'<a href="{LINKS["li"]}">LinkedIn</a>', f'<a href="{LINKS["yt"]}">YouTube</a>']
+    quick = ' &middot; '.join(quick_items)
+    proj_html = "\n".join(f"<li>{n}. {d}</li>" for n, d in current)
+    chan_html = "\n".join(f"<li>{n}: {v}</li>" for n, v in channels)
+
+    press_fin = [
+        entry("https://www.youtube.com/watch?v=pcyucf6U-WI", "Apagones en Paraguay: Félix Sosa explica la reposición del servicio y las tarifas de la ANDE", "Inteligencia Financiera", 17, 12),
+        entry("https://www.youtube.com/watch?v=KnAjgmEhVNo", "Las cuentas de Asunción: impuestos, deuda municipal y obras pendientes, con Soledad Núñez", "Inteligencia Financiera", 4, 12),
+        entry("https://www.youtube.com/watch?v=LNOBhmO2-Js", "¿Dónde está el riesgo de tu dinero?, con Pablo Cheng Lu y José Maciel", "Inteligencia Financiera", 20, 11),
+        entry("https://infonegocios.com.py/y-ademas/rene-ruiz-diaz-si-el-proceso-local-se-ordena-y-el-contexto-internacional-acompana-las-condiciones-pueden-mejorar-durante-el-2027", "René Ruiz Díaz: “Si el proceso local se ordena y el contexto internacional acompaña, las condiciones pueden mejorar durante el 2027”", "InfoNegocios", 11, 11),
+        entry("https://marketdata.com.py/laboratorio/analisis/moodys-mantiene-perspectiva-estable-pero-la-gobernanza-sigue-bajo-la-lupa-156874/", "Moody’s mantiene perspectiva estable, pero la gobernanza sigue bajo la lupa", "MarketData", 11, 11),
+        entry("https://www.youtube.com/watch?v=80OgD3a1uts", "Paraguay volverá a la prosperidad | René Ruiz Díaz, presidente de Avalon Casa de Bolsa", "La Gran Cabina", 7, 11),
+        entry("https://www.youtube.com/watch?v=V_ur5wRX7mI", "Inteligencia Financiera #100, con Dionisio Borda y Teresa Gaona de Bobadilla", "Ñanduti", 4, 11),
+        entry("/press/5dias-2026-07-10-financiamiento-ruta-py01.pdf", "Financiamiento de Ruta PY01 inicia para el mercado de capitales paraguayo", "5Días", 10, 7),
+        entry("/press/5dias-2026-07-10-mipymes-bolsa-de-valores.pdf", "MiPymes buscan abrirse camino en la Bolsa de Valores para diversificar su financiamiento", "5Días", 10, 7),
+    ]
+    press_film = [
+        entry("https://www.lanacion.com.py/espectaculo/2026/11/01/rene-ruiz-diaz-asume-la-presidencia-de-la-academia-de-cine-del-paraguay/", "René Ruiz Díaz asume la presidencia de la Academia de Cine del Paraguay", "La Nación", 1, 11),
+        entry("https://www.ultimahora.com/el-miedo-se-hace-cine-en-la-pantalla-de-paraguay", "El miedo se hace cine en la pantalla de Paraguay", "Última Hora", 25, 10),
+        entry("https://infonegocios.com.py/amp/default/cine-paraguayo-musica-y-recorridos-historicos-que-hacer-este-fin-de-semana-en-asuncion", "Cine paraguayo, música y recorridos históricos: qué hacer este fin de semana en Asunción", "InfoNegocios", 23, 10),
+    ]
+    press_html = (
+        "<h2>" + t("Prensa y programas recientes", "Recent press and programs") + "</h2>\n"
+        "<h3>" + t("Finanzas", "Finance") + "</h3>\n<ul>\n" + "\n".join(press_fin) + "\n</ul>\n"
+        "<h3>" + t("Cine", "Film") + "</h3>\n<ul>\n" + "\n".join(press_film) + "\n</ul>"
+    )
+
+    # Language switch: real links, so each version has its own URL
+    names = {"es": "ES", "en": "EN", "pt": "PT"}
+    switch = " / ".join(
+        (f'<a href="{PAGES[k]["path"]}" hreflang="{k}" lang="{k}"' + (' aria-current="page"' if k == lang else "") + f'>{names[k]}</a>')
+        for k in ("es", "en", "pt")
+    )
+
+    url = BASE + cfg["path"]
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{k}" href="{BASE}{PAGES[k]["path"]}">' for k in ("es", "en", "pt")
+    ) + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}/">'
+    other_locales = "\n".join(
+        f'<meta property="og:locale:alternate" content="{PAGES[k]["locale"]}">' for k in ("es", "en", "pt") if k != lang
+    )
+    jsonld = json.dumps(person_jsonld(), ensure_ascii=False)
+
+    return f'''<!DOCTYPE html>
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>René Ruiz Díaz</title>
-<meta name="description" content="René Ruiz Díaz. Finanzas, mercado de capitales y cine desde Asunción, Paraguay.">
-<meta property="og:title" content="René Ruiz Díaz">
-<meta property="og:description" content="Finanzas, mercado de capitales y cine desde Asunción, Paraguay.">
-<meta property="og:type" content="website">
+<title>{meta["title"]}</title>
+<meta name="description" content="{meta["desc"]}">
+<link rel="canonical" href="{url}">
+{alternates}
+<meta property="og:title" content="{meta["title"]}">
+<meta property="og:description" content="{meta["desc"]}">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="{cfg["locale"]}">
+{other_locales}
+<script type="application/ld+json">{jsonld}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -182,13 +280,11 @@ HTML = f'''<!DOCTYPE html>
 :root{{--ink:#1a1a1a;--mute:#666;--link:#1b4f9c;--serif:"Source Serif 4",Georgia,"Times New Roman",serif}}
 *{{box-sizing:border-box}}
 html,body{{margin:0;background:#fff;color:var(--ink);font-family:var(--serif)}}
-.es,.en,.pt{{display:none}}
-body.l-es .es,body.l-en .en,body.l-pt .pt{{display:inline}}
 main{{max-width:640px;margin:0 auto;padding:56px 24px 96px;font-size:19px;line-height:1.62}}
 .lang{{text-align:right;font-size:15px;color:var(--mute)}}
-.lang button{{font:inherit;background:none;border:0;padding:0 2px;color:var(--link);cursor:pointer;text-decoration:underline;text-underline-offset:3px}}
-.lang button[aria-pressed=true]{{color:var(--ink);text-decoration:none;cursor:default}}
-h1{{font-weight:600;font-size:clamp(34px,7vw,44px);line-height:1.1;letter-spacing:-.01em;margin:28px 0 20px}}
+.lang a[aria-current=page]{{color:var(--ink);text-decoration:none}}
+h1{{font-weight:600;font-size:clamp(34px,7vw,44px);line-height:1.1;letter-spacing:-.01em;margin:28px 0 8px}}
+.sub{{color:var(--mute);font-size:19px;margin:0 0 20px}}
 h2{{font-weight:600;font-size:22px;margin:46px 0 10px}}
 p{{margin:0 0 16px}}
 ul{{margin:0;padding-left:22px}}
@@ -203,14 +299,18 @@ h3{{font-weight:600;font-size:17px;color:var(--mute);margin:24px 0 8px}}
 .small{{color:var(--mute);font-size:15px;margin-top:56px}}
 </style>
 </head>
-<body class="l-es">
+<body>
 <main>
-<div class="lang"><button type="button" data-l="es" aria-pressed="true">ES</button> / <button type="button" data-l="en" aria-pressed="false">EN</button> / <button type="button" data-l="pt" aria-pressed="false">PT</button></div>
+<nav class="lang" aria-label="Language">{switch}</nav>
 <h1>René Ruiz Díaz</h1>
-<img class="portrait" src="rene.jpg" alt="René Ruiz Díaz" width="150" height="{round(150*1086/724)}">
+<p class="sub">{subtitle}</p>
+<img class="portrait" src="/rene.jpg" alt="René Ruiz Díaz" width="150" height="{round(150*1086/724)}">
+<p>{lead}</p>
 <p>{bio}</p>
 <p>{bio2}</p>
 <p class="quick">{quick}</p>
+<h2>{invest_h}</h2>
+<p>{invest}</p>
 <h2>{t("Actualmente", "Currently")}</h2>
 <ul>
 {proj_html}
@@ -229,22 +329,33 @@ h3{{font-weight:600;font-size:17px;color:var(--mute);margin:24px 0 8px}}
 </ul>
 <p class="small">{t("Asunción, Paraguay.", "Asunción, Paraguay.")}</p>
 </main>
-<script>
-(function(){{
-var btns=document.querySelectorAll('.lang button');
-function setL(l){{
-document.body.className='l-'+l;
-document.documentElement.lang=l;
-btns.forEach(function(x){{x.setAttribute('aria-pressed',x.dataset.l===l)}});
-}}
-btns.forEach(function(b){{b.addEventListener('click',function(){{setL(b.dataset.l)}})}});
-var n=(navigator.language||'es').slice(0,2).toLowerCase();
-if(n==='en'||n==='pt')setL(n);
-}})();
-</script>
 </body>
 </html>
 '''
-open("../index.html", "w", encoding="utf-8").write(HTML)
 
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+for lang, cfg in PAGES.items():
+    write(cfg["out"], render(lang))
+
+sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for lang, cfg in PAGES.items():
+    sitemap.append("<url>")
+    sitemap.append(f"<loc>{BASE}{cfg['path']}</loc>")
+    for k in ("es", "en", "pt"):
+        sitemap.append(f'<xhtml:link rel="alternate" hreflang="{k}" href="{BASE}{PAGES[k]["path"]}"/>')
+    sitemap.append(f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/"/>')
+    sitemap.append("</url>")
+sitemap.append("</urlset>")
+write("../sitemap.xml", "\n".join(sitemap) + "\n")
+write("../robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+
+if not MAIL:
+    print("Note: SITE_MAIL not set, email line left out.")
 assert not MISSING, MISSING

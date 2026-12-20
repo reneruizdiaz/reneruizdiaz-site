@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reneruizdiaz.com/sitemap.xml
