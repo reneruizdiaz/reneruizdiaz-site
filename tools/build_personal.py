@@ -124,7 +124,7 @@ META = {
     ),
     "en": dict(
         title="René Ruiz Díaz | Capital Markets & Real Estate, Paraguay",
-        desc="Chairman, Avalon Casa de Bolsa S.A. Vice Chairman, Paraguay Stock Exchange. I advise and partner with investors in capital markets and real estate.",
+        desc="President, Avalon Casa de Bolsa S.A. Vice President, Paraguay Stock Exchange. I advise and partner with investors in capital markets and real estate.",
     ),
 }
 
@@ -136,7 +136,7 @@ def person_jsonld():
         "name": "René Ruiz Díaz",
         "url": BASE + "/",
         "image": BASE + "/rene.jpg",
-        "jobTitle": "Chairman, Avalon Casa de Bolsa S.A.",
+        "jobTitle": "President, Avalon Casa de Bolsa S.A.",
         "worksFor": {"@type": "Organization", "name": "Avalon Casa de Bolsa S.A.", "url": LINKS["avalon"]},
         "address": {"@type": "PostalAddress", "addressLocality": "Asunción", "addressCountry": "PY"},
         "alumniOf": [
@@ -156,17 +156,17 @@ def render(lang):
     meta = {k: html.escape(v, quote=True) for k, v in META[lang].items()}
 
     current = [
-        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Casa de Bolsa S.A. (Avalon CBSA)"), tx("", "Brokerage firm.", "Corretora de valores.")),
-        (t("Presidente, ", "Chairman, ") + a(LINKS["avalon"], "Avalon Administradora de Fondos Patrimoniales de Inversión S.A. (Avalon AFPISA)"), tx("", "Fund manager.", "Gestora de fundos.")),
+        (t("Presidente, ", "President, ") + a(LINKS["avalon"], "Avalon Casa de Bolsa S.A. (Avalon CBSA)"), tx("", "Brokerage firm.", "Corretora de valores.")),
+        (t("Presidente, ", "President, ") + a(LINKS["avalon"], "Avalon Administradora de Fondos Patrimoniales de Inversión S.A. (Avalon AFPISA)"), tx("", "Fund manager.", "Gestora de fundos.")),
         (t("Productor y conductor, ", "Producer and host, ") + a(LINKS["yt"], "Inteligencia Financiera"), t("Programa de economía y finanzas, miércoles 21:00 en Ñanduti TV, y canal de YouTube.", "Economy and finance program, Wednesdays 9 pm on Ñanduti TV, and YouTube channel.")),
-        (t("Vicepresidente, ", "Vice Chairman, ") + a(LINKS["bvpasa"], "Bolsa de Valores y Productos de Asunción S.A. (BVPASA)"), tx("", "Paraguay's stock exchange.", "Bolsa de valores do Paraguai.")),
-        (t("Fundador y Presidente, ", "Founder and Chairman, ") + a(LINKS["uf"], "Urban Films (Urban Achievers S.A.)"), t("Producción de cine de género paraguayo para el mundo.", "Paraguayan genre film production for the world.")),
+        (t("Vicepresidente, ", "Vice President, ") + a(LINKS["bvpasa"], "Bolsa de Valores y Productos de Asunción S.A. (BVPASA)"), tx("", "Paraguay's stock exchange.", "Bolsa de valores do Paraguai.")),
+        (t("Fundador y Presidente, ", "Founder and President, ") + a(LINKS["uf"], "Urban Films (Urban Achievers S.A.)"), t("Producción de cine de género paraguayo para el mundo.", "Paraguayan genre film production for the world.")),
         (t("Presidente, Academia de Cine del Paraguay", "President, Academia de Cine del Paraguay") + " (" + a(LINKS["ac_ig"], "Instagram") + ", " + a(LINKS["ac_lt"], "Linktree") + ")", ""),
         (t("Mentor, ", "Mentor, ") + a(LINKS["gm_web"], "Global MBA") + " (" + a(LINKS["gm_ig"], "Instagram") + "), Universidad Americana (Paraguay)", ""),
     ]
 
     past = [
-        (t("Cofundador y primer Presidente, ", "Co-founder and first Chairman, ") + a(LINKS["cavapy"], "Caja de Valores del Paraguay S.A. (CAVAPY)") + ", 2021 " + t("a", "to") + " 2025",
+        (t("Cofundador y primer Presidente, ", "Co-founder and first President, ") + a(LINKS["cavapy"], "Caja de Valores del Paraguay S.A. (CAVAPY)") + ", 2021 " + t("a", "to") + " 2025",
          tx("Depositaria central de valores.", "Paraguay's securities depository.", "Depositária central de valores.")),
         (t("Director Ejecutivo, ", "Executive Director, ") + a(LINKS["itacua"], "Itacua") + ", 2019 " + t("a", "to") + " 2026", ""),
         ("CEO, " + a(LINKS["sepsa"], "Sistemas Electrónicos del Paraguay S.A. (SEPSA)") + ", 2015 " + t("a", "to") + " 2019",
@@ -203,7 +203,7 @@ def render(lang):
         "Fui Vicepresidente de Citibank en Paraguay y Uruguay y hoy presido dos empresas del mercado de capitales. "
         "Desde hace casi siete años también desarrollo proyectos inmobiliarios: loteamientos, barrios cerrados y edificios. "
         "Fuera de las finanzas, fundé una productora de cine y estoy al frente de la Academia de Cine del Paraguay.",
-        "I was a Vice President at Citibank in Paraguay and Uruguay, and today I chair two capital markets companies. "
+        "I was a Vice President at Citibank in Paraguay and Uruguay, and today I am President of two capital markets companies. "
         "For almost seven years I have also developed real estate projects: land subdivisions, gated communities and buildings. "
         "Beyond finance, I founded a film production company and lead the Academia de Cine del Paraguay.",
         "Fui Vice-Presidente do Citibank no Paraguai e no Uruguai e hoje presido duas empresas do mercado de capitais. "
