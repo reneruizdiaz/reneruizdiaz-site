@@ -230,6 +230,7 @@ def render(lang):
     chan_html = "\n".join(f"<li>{n}: {v}</li>" for n, v in channels)
 
     press_fin = [
+        entry("/press/5dias-2026-12-31-apetito-por-paraguay.pdf", "René Ruiz Díaz: “El apetito por Paraguay continúa firme”", "5Días", 31, 12),
         entry("https://www.youtube.com/watch?v=pcyucf6U-WI", "Apagones en Paraguay: Félix Sosa explica la reposición del servicio y las tarifas de la ANDE", "Inteligencia Financiera", 17, 12),
         entry("https://www.youtube.com/watch?v=KnAjgmEhVNo", "Las cuentas de Asunción: impuestos, deuda municipal y obras pendientes, con Soledad Núñez", "Inteligencia Financiera", 4, 12),
         entry("https://www.youtube.com/watch?v=LNOBhmO2-Js", "¿Dónde está el riesgo de tu dinero?, con Pablo Cheng Lu y José Maciel", "Inteligencia Financiera", 20, 11),
