@@ -242,6 +242,7 @@ def render(lang):
         entry("/press/5dias-2026-07-10-mipymes-bolsa-de-valores.pdf", "MiPymes buscan abrirse camino en la Bolsa de Valores para diversificar su financiamiento", "5Días", 10, 7),
     ]
     press_film = [
+        entry("https://www.dospuntos.com.py/noticia/el-cine-y-la-cultura-en-general-son-una-embajada-muy-importante-para-nuestro-pais", "“El cine y la cultura en general son una embajada muy importante para nuestro país”", "Dos Puntos", 29, 12),
         entry("https://www.lanacion.com.py/espectaculo/2026/11/01/rene-ruiz-diaz-asume-la-presidencia-de-la-academia-de-cine-del-paraguay/", "René Ruiz Díaz asume la presidencia de la Academia de Cine del Paraguay", "La Nación", 1, 11),
         entry("https://www.ultimahora.com/el-miedo-se-hace-cine-en-la-pantalla-de-paraguay", "El miedo se hace cine en la pantalla de Paraguay", "Última Hora", 25, 10),
         entry("https://infonegocios.com.py/amp/default/cine-paraguayo-musica-y-recorridos-historicos-que-hacer-este-fin-de-semana-en-asuncion", "Cine paraguayo, música y recorridos históricos: qué hacer este fin de semana en Asunción", "InfoNegocios", 23, 10),
